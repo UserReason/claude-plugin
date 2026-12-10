@@ -5,9 +5,9 @@ UserReason shows short surveys inside your web app and collects the answers with
 ## What is in the plugin
 
 - A skill that tells Claude when asking users is worth proposing, how to read results carefully and what needs your approval.
-- A connector reference to the UserReason MCP server at `https://api.userreason.com/mcp`.
+- A reference to the published [UserReason: Surveys connector](https://claude.ai/directory/userreason), which connects to `https://api.userreason.com/mcp`.
 
-The plugin contains no scripts, hooks or local programs. It runs nothing on your computer.
+The plugin contains no scripts, hooks or local programs. Its survey guidance ships in the skill, and its account tools come from the connector.
 
 ## Install
 
@@ -23,10 +23,10 @@ claude --plugin-dir .
 
 1. Type `/` and select the UserReason skill. In Claude Code its full command is `/userreason:userreason`; `/userreason` also works when no other command uses that name. If a newly installed skill does not appear, start a new session.
 2. Ask a question, for example "How are my surveys doing over the last 30 days?". You can also ask the question directly and let Claude select the skill. Invoking the skill without a question shows what it can help with.
-3. For account tasks, connect UserReason from the plugin's Connectors section. You sign in with your UserReason account in the browser.
-4. The first time an account task needs access, Claude gives you an approval link. Open it, choose the workspace and permissions in the UserReason dashboard, and approve. You can narrow or revoke that access there at any time.
+3. For account tasks, connect **UserReason: Surveys** from the plugin's Connectors section. You sign in with your UserReason account in the browser through OAuth.
+4. When a requested account task needs access, Claude gives you a UserReason approval link. Open it, choose the workspace and permissions in the UserReason dashboard, and approve. You can narrow or revoke that access there at any time.
 
-You need a UserReason account for account tasks. Reading real results also needs a site with the UserReason SDK installed. The wizard helps install the SDK in an application; it does not enable the slash command.
+You need a UserReason account for account tasks. Reading live results requires a site with the UserReason SDK installed. See the [installation guide](https://docs.userreason.com/get-started/quickstart/) for SDK setup.
 
 More example requests:
 
@@ -36,7 +36,7 @@ More example requests:
 
 ## What data it sends
 
-Claude sends your requests to the UserReason server as tool calls: the workspace and site you are working in, and the survey definitions you ask it to save or publish. The server returns the data you ask for, which can include survey responses and information about the people who answered. Nothing is sent to any other service. See the privacy policy at https://userreason.com/privacy/.
+For requested account tasks, Claude sends tool arguments to the UserReason connector. These can include workspace and site IDs, survey definitions, filters, and the user identifier supplied for an eligibility check. The connector can return survey responses and information about the people who answered. See the [UserReason privacy policy](https://userreason.com/privacy/) for data handling and retention.
 
 ## Support
 

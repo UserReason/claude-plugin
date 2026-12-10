@@ -5,13 +5,13 @@ description: Find out why users do or do not do something by asking them inside 
 
 # UserReason
 
-UserReason shows short surveys inside a web app and collects the answers with context. This skill covers working through the UserReason tools. It holds no schemas: inspect the tools for exact names and inputs, which change between releases. The person's explicit instructions take precedence over this guidance.
+UserReason shows short surveys inside a web app and collects the answers with context. Use the connected UserReason tools and their input schemas for survey tasks the person requests.
 
 ## When invoked directly
 
 If the person invokes this skill without a task, briefly explain that you can read survey results and responses, check why someone does or does not receive a survey, or draft a survey. Ask what they want to do. Do not call account tools or start setup until they choose a task.
 
-The skill works without running the UserReason installation wizard. Connect the UserReason connector when a task needs account data. Installing the SDK in an application is a separate task; only propose the wizard when the person wants application setup or the requested survey needs an integration that is missing.
+If the person requests an account task and the connector is unavailable, explain that the **UserReason: Surveys** connector is required. If the site lacks the UserReason SDK, explain that it must be installed before the site can collect responses.
 
 ## Start from the product question
 
@@ -21,7 +21,7 @@ Be precise about audience and timing. Current state, what one browser observed a
 
 ## Access comes first
 
-Signing in identifies the person. It does not give this connection access to a workspace.
+UserReason account tasks require both OAuth sign-in and a workspace grant. Use only the workspace, site and permissions needed for the requested task.
 
 - `account` shows who is signed in and which workspaces this connection may use.
 - When a workspace or permission is missing, `request_access` creates an access request for the scopes the task needs and returns an approval link. Give the person that link. They review and approve it in the UserReason dashboard, and `access_status` shows the outcome.
@@ -40,7 +40,7 @@ Signing in identifies the person. It does not give this connection access to a w
 
 ## Evidence before another question
 
-Read what the site already has before proposing a new survey: the results overview, one survey's results, breakdowns, and the responses in words. For one person, check why they do or do not get each published survey. `site_activity` shows whether the SDK is connected at all.
+When someone asks to use their existing feedback to plan a survey, start with the results overview and read individual results, breakdowns or responses as needed. For a requested eligibility check, read the relevant person's eligibility for the survey in question. `site_activity` shows whether the SDK is connected.
 
 - Report the audience, the period, the response count and any known selection bias.
 - A response rate needs the shown count from the same period. Do not invent a denominator.
@@ -65,16 +65,10 @@ Saving a draft and publishing it are separate actions with separate permissions.
 - Definitions are complete, not patches. Keep question, option and ending IDs stable when editing copy.
 - Validate the complete draft before saving it, and explain what the diagnostics mean for this draft.
 - On a timeout or an uncertain outcome, repeat the same call with the same request and resource IDs.
-- Publishing can reach real visitors. Publish only the survey the person approved, and never on the strength of a request for advice.
+- Publishing can reach real visitors. Get explicit approval for the specific survey before publishing, pausing, resuming or archiving it.
 - Publishing a saved audience changes every live survey that follows it at once. Name those surveys and get approval first.
 - Use permanent deletion only when the person explicitly asks for it. Preview it, show the counts and references, then confirm with the exact name. Archiving keeps the data.
 
 ## Report back
 
 After a change, say what changed and whether it is a saved draft or published, and share the link the tool returned: the edit link for a draft, the results link after publishing, pausing or resuming. Prefer one useful link, and never invent a dashboard address.
-
-## Reference
-
-The documentation at `https://docs.userreason.com` is the reference for the survey format and field definitions, and needs no sign-in. `/llms.txt` lists every page, and adding `index.md` to a page address returns Markdown. Look up `/prompts/definition/` for the survey format and `/prompts/targeting/` for audiences and frequency. When the reference does not cover something, say so.
-
-Installing the SDK in an application needs a terminal in that project: `npx -y @userreason/wizard@latest`.
